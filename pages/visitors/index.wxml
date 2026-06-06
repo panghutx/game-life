@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="section-title">谁来过我的农场</view>
+  <view class="visitors-list">
+    <view wx:for="{{visitors}}" wx:key="visitor" class="visitor-item">
+      <image wx:if="{{item.avatar}}" class="visitor-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="visitor-avatar-icon">👤</text>
+      <view class="visitor-info">
+        <text class="visitor-name">{{item.nickname}}</text>
+        <text class="visitor-time">{{item.lastVisitText}}</text>
+      </view>
+      <view wx:if="{{item.helpedWater}}" class="visitor-status helped">
+        <text>🌱 帮忙浇水</text>
+      </view>
+      <view wx:else class="visitor-status">
+        <text>👀 只是看看</text>
+      </view>
+    </view>
+    <view wx:if="{{visitors.length === 0}}" class="empty-hint">
+      <text>还没有人访问过你的农场~</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "crop",
+  "version": "1.0.0",
+  "description": "作物 CRUD 操作",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

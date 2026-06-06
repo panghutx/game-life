@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 金币余额 -->
+  <view class="gold-bar">
+    <text class="gold-icon">🪙</text>
+    <text class="gold-num">{{userInfo.gold}}</text>
+    <text class="gold-label">金币</text>
+  </view>
+
+  <!-- 我的道具 -->
+  <view wx:if="{{myItems.length > 0}}" class="section">
+    <text class="section-title">我的道具</text>
+    <view class="goods-list">
+      <view wx:for="{{myItems}}" wx:key="id" class="goods-item owned" bindtap="useItem" data-id="{{item.id}}">
+        <view class="goods-icon">{{item.icon}}</view>
+        <view class="goods-info">
+          <text class="goods-name">{{item.name}}</text>
+          <text class="goods-desc">{{item.desc}}</text>
+        </view>
+        <view class="goods-use">使用</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商店 -->
+  <view class="section">
+    <text class="section-title">商店</text>
+    <view class="goods-list">
+      <view wx:for="{{goods}}" wx:key="id" class="goods-item" bindtap="buyItem" data-id="{{item.id}}" data-price="{{item.price}}">
+        <view class="goods-icon">{{item.icon}}</view>
+        <view class="goods-info">
+          <text class="goods-name">{{item.name}}</text>
+          <text class="goods-desc">{{item.desc}}</text>
+        </view>
+        <view class="goods-price">{{item.price}} 🪙</view>
+      </view>
+    </view>
+  </view>
+</view>

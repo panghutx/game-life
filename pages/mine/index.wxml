@@ -1,0 +1,131 @@
+<view class="container">
+  <!-- 角色卡片 -->
+  <view class="role-card">
+    <view class="role-avatar" bindtap="changeAvatar">
+      <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="avatar-icon">🌻</text>
+    </view>
+    <view class="role-info">
+      <text class="role-name" bindtap="editNickname">{{userInfo.nickname}}</text>
+      <text class="role-title" bindtap="selectTitle">{{userInfo.title}}</text>
+    </view>
+  </view>
+
+  <!-- 等级信息 -->
+  <view class="section level-section">
+    <view class="section-header">
+      <text class="section-title">等级</text>
+      <text class="level-num">Lv.{{userInfo.level}}</text>
+    </view>
+    <view class="xp-info">
+      <text class="xp-current">{{userInfo.xp}} XP</text>
+      <text class="xp-next">/ {{xpForNextLevel}} XP</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{xpProgress}}%"></view>
+    </view>
+    <text class="xp-hint">再获得 {{xpRemaining}} XP 即可升级</text>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="section stats-section">
+    <text class="section-title">农场统计</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalCrops}}</text>
+        <text class="stat-label">总播种</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalHarvest}}</text>
+        <text class="stat-label">总收获</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.totalGold}}</text>
+        <text class="stat-label">累计金币</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="section tasks-section">
+    <view class="section-header">
+      <text class="section-title">我的任务</text>
+      <text class="section-count">{{taskList.length}}个任务</text>
+    </view>
+    <view class="task-list">
+      <view wx:for="{{taskList}}" wx:key="_id" class="task-item {{item.status}}">
+        <view class="task-left">
+          <text class="task-name">{{item.name}}</text>
+          <text class="task-type">{{item.crop_type === 'habit' ? '习惯' : item.crop_type === 'goal' ? '目标' : '任务'}}</text>
+        </view>
+        <view class="task-right">
+          <text class="task-progress">{{item.water_count}}/{{item.mature_days}}天</text>
+          <text class="task-status {{item.status}}">
+            {{item.status === 'harvested' ? '已收获' : item.status === 'ready' ? '可收获' : '进行中'}}
+          </text>
+        </view>
+      </view>
+      <view wx:if="{{taskList.length === 0}}" class="task-empty">
+        <text>还没有任务，去播种吧~</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 称号墙 -->
+  <view class="section titles-section">
+    <text class="section-title">我的称号</text>
+    <view class="titles-grid">
+      <view
+        wx:for="{{titles}}"
+        wx:key="name"
+        class="title-badge {{item.unlocked ? 'unlocked' : 'locked'}}"
+      >
+        <text>{{item.icon}}</text>
+        <text class="title-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="about">
+    <text class="about-text">种个目标v1.0\n</text>
+    <text class="about-desc">人生如戏，戏如人生</text>
+  </view>
+
+  <!-- 注销账号 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">注销账号</button>
+  </view>
+
+  <!-- 昵称编辑弹窗 -->
+  <view wx:if="{{showNicknameModal}}" class="modal-mask" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopProp">
+      <text class="modal-title">修改昵称</text>
+      <input class="modal-input" value="{{tempNickname}}" bindinput="onNicknameInput" placeholder="输入新昵称" maxlength="10" />
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="closeModal">取消</button>
+        <button class="modal-btn confirm" bindtap="confirmNickname">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 称号选择弹窗 -->
+  <view wx:if="{{showTitleModal}}" class="modal-mask" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopProp">
+      <text class="modal-title">选择称号</text>
+      <view class="title-list">
+        <view
+          wx:for="{{selectableTitles}}"
+          wx:key="name"
+          class="title-option {{item.name === userInfo.title ? 'selected' : ''}}"
+          bindtap="confirmTitle"
+          data-title="{{item.name}}"
+        >
+          <text>{{item.icon}}</text>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+      <button class="modal-btn cancel" bindtap="closeModal">取消</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+<view class="land" bindtap="onTap">
+  <!-- 空地状态 -->
+  <view wx:if="{{isEmpty}}" class="empty-land">
+    <view class="empty-hint">
+      <text class="plus">+</text>
+      <text class="tip">播种</text>
+    </view>
+  </view>
+
+  <!-- 有作物状态 -->
+  <view wx:else class="crop-land {{crop.status === 'dry' ? 'dry-land' : ''}}">
+    <!-- 背景：天空 -->
+    <view class="sky"></view>
+
+    <!-- 干旱提示 -->
+    <view wx:if="{{crop.status === 'dry'}}" class="dry-overlay">
+      <text class="dry-text">💨 干旱</text>
+    </view>
+
+    <!-- 作物容器 -->
+    <view class="plant-container stage-{{crop.status}} grow-animation">
+      <!-- 茎 -->
+      <view class="stem"></view>
+      <!-- 叶子 -->
+      <view class="leaf leaf-left"></view>
+      <view class="leaf leaf-right"></view>
+      <!-- 花朵/果实 -->
+      <view class="flower"></view>
+    </view>
+
+    <!-- 地面 -->
+    <view class="ground {{crop.status === 'dry' ? 'ground-dry' : ''}}"></view>
+
+    <!-- 种子（初始阶段） -->
+    <view wx:if="{{crop.status === 'seed'}}" class="seed">
+      <view class="seed-body"></view>
+    </view>
+
+    <!-- 土地信息 -->
+    <view class="land-info">
+      <text class="crop-name">{{crop.name}}</text>
+      <text class="crop-status">{{statusText}} {{crop.water_count}}/{{crop.mature_days}}</text>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-wrapper">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view wx:if="{{crop.status === 'ready'}}" class="action-btn harvest harvest-bounce" catchtap="onHarvest">
+      <image class="action-icon" src="/images/vegetables.png" mode="aspectFit"></image>
+    </view>
+    <view wx:elif="{{canWater}}" class="action-btn water {{showWaterAnim ? 'active' : ''}}" catchtap="onWater">
+      <image class="action-icon" src="/images/watering-can.png" mode="aspectFit"></image>
+      <!-- 水滴效果 -->
+      <view class="water-drops {{showWaterAnim ? 'active' : ''}}">
+        <view class="drop drop-1"></view>
+        <view class="drop drop-2"></view>
+        <view class="drop drop-3"></view>
+        <view class="drop drop-4"></view>
+        <view class="drop drop-5"></view>
+      </view>
+    </view>
+  </view>
+</view>

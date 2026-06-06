@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 我的邀请码 -->
+  <view class="invite-section">
+    <view class="invite-card">
+      <text class="invite-title">我的邀请码</text>
+      <text class="invite-code">{{myCode || '加载中...'}}</text>
+      <button class="invite-btn" bindtap="onShareCode" disabled="{{!myCode}}">分享邀请码</button>
+    </view>
+  </view>
+
+  <!-- 添加好友 -->
+  <view class="add-section">
+    <view class="section-title">添加好友</view>
+    <view class="input-row">
+      <input class="code-input" value="{{inputCode}}" bindinput="onCodeInput" placeholder="输入好友的邀请码" maxlength="8" />
+      <button class="add-btn" bindtap="onAddFriend">添加</button>
+    </view>
+  </view>
+
+  <!-- 好友申请 -->
+  <view wx:if="{{requests.length > 0}}" class="requests-section">
+    <view class="section-title">好友申请 ({{requests.length}})</view>
+    <view class="requests-list">
+      <view wx:for="{{requests}}" wx:key="id" class="request-item">
+        <image wx:if="{{item.avatar}}" class="request-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <text wx:else class="request-avatar-icon">👤</text>
+        <view class="request-info">
+          <text class="request-name">{{item.nickname}}</text>
+          <view class="request-level-row">
+            <text class="request-level">Lv.{{item.level}}</text>
+            <text class="request-title-badge">{{item.title}}</text>
+          </view>
+        </view>
+        <view class="request-actions">
+          <button class="accept-btn" bindtap="onAccept" data-id="{{item.id}}">同意</button>
+          <button class="reject-btn" bindtap="onReject" data-id="{{item.id}}">拒绝</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 好友列表 -->
+  <view class="friends-section">
+    <view class="section-title">好友列表 ({{friends.length}})</view>
+    <view class="friends-list">
+      <view wx:for="{{friends}}" wx:key="openid" class="friend-item" bindtap="onVisitFriend" data-openid="{{item.openid}}">
+        <image wx:if="{{item.avatar}}" class="friend-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <text wx:else class="friend-avatar-icon">👨‍🌾</text>
+        <view class="friend-info">
+          <text class="friend-name">{{item.nickname}}</text>
+          <view class="friend-level-row">
+            <text class="friend-level">Lv.{{item.level}}</text>
+            <text class="friend-title-badge">{{item.title}}</text>
+          </view>
+        </view>
+        <text class="visit-text">访问 ></text>
+      </view>
+      <view wx:if="{{friends.length === 0}}" class="empty-hint">
+        <text>还没有好友，快添加吧~</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,475 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, #FAFAFA 100%);
+  padding: 24rpx;
+}
+
+/* 登录卡片 */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  width: 600rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.login-desc {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.login-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #7CB342, #AED581);
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+/* 用户信息栏 */
+.user-bar {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2px 12px rgba(124, 179, 66, 0.1);
+  margin-bottom: 16rpx;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.avatar {
+  margin-right: 16rpx;
+}
+
+.avatar-circle {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #7CB342, #AED581);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-icon {
+  font-size: 48rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #5D4037;
+}
+
+.title {
+  font-size: 22rpx;
+  color: #7CB342;
+  margin-top: 4rpx;
+}
+
+.user-stats {
+  display: flex;
+  gap: 16rpx;
+  margin-left: 16rpx;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #7CB342;
+}
+
+.stat-label {
+  font-size: 18rpx;
+  color: #8D6E63;
+  margin-top: 2rpx;
+}
+
+/* 经验条 */
+.xp-section {
+  margin-top: 12rpx;
+}
+
+.xp-text {
+  font-size: 20rpx;
+  color: #8D6E63;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: rgba(124, 179, 66, 0.15);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7CB342, #AED581);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 农场区域 */
+.farm-area {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F8E9 100%);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 4px 20px rgba(124, 179, 66, 0.1);
+}
+
+.farm-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.farm-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.farm-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #5D4037;
+}
+
+.visitors-btn {
+  position: absolute;
+  right: 0;
+  font-size: 24rpx;
+  color: #7CB342;
+}
+
+.harvest-badge {
+  background: linear-gradient(135deg, #FF8A65, #EF5350);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.today-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+  padding: 12rpx 20rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.status-item {
+  font-size: 22rpx;
+  color: #5D4037;
+}
+
+.status-divider {
+  color: #BDBDBD;
+  font-size: 22rpx;
+}
+
+.lands-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  flex-wrap: wrap;
+}
+
+.loading-lands {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200rpx;
+  color: #8D6E63;
+  font-size: 24rpx;
+}
+
+/* 提示 */
+.tips {
+  text-align: center;
+  padding: 16rpx 24rpx;
+  font-size: 22rpx;
+  color: #8D6E63;
+}
+
+/* 今日贴士 */
+.daily-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 32rpx;
+  background: rgba(124, 179, 66, 0.08);
+  border-radius: 12rpx;
+  margin-top: 16rpx;
+}
+
+.tip-quote {
+  font-size: 26rpx;
+  color: #7CB342;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* 帮助弹窗 */
+.help-icon {
+  position: relative;
+}
+
+.help-img {
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 40rpx;
+  margin-top: 15rpx;
+}
+
+.help-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: #ff4d4f;
+  border-radius: 50%;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.help-modal {
+  background: #fff;
+  border-radius: 24rpx;
+  width: 650rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 16rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.help-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.help-close {
+  font-size: 40rpx;
+  color: #999;
+  padding: 8rpx;
+}
+
+.help-content {
+  padding: 24rpx 32rpx;
+  max-height: 60vh;
+}
+
+.help-section {
+  margin-bottom: 32rpx;
+}
+
+.help-section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #7CB342;
+  margin-bottom: 12rpx;
+}
+
+.help-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.help-btn {
+  margin: 24rpx 32rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #7CB342, #AED581);
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.help-btn::after {
+  border: none;
+}
+
+/* ========== 3D 动画效果 ========== */
+
+/* 用户信息栏 3D 效果 */
+.user-bar {
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+/* 农场区域 3D 卡片效果 */
+.farm-area {
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+/* 收获成功弹跳动画 */
+@keyframes harvest-success {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2) rotateZ(5deg);
+  }
+  50% {
+    transform: scale(0.9) rotateZ(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotateZ(3deg);
+  }
+  100% {
+    transform: scale(1) rotateZ(0deg);
+  }
+}
+
+.lands-grid {
+  animation: harvest-success 0.6s ease-out;
+}
+
+/* 作物被收获时的弹跳 */
+@keyframes crop-harvested {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5) translateY(-50rpx);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0) translateY(-100rpx);
+    opacity: 0;
+  }
+}
+
+/* 土地闪烁提示有可收获 */
+@keyframes ready-glow {
+  0%, 100% {
+    box-shadow: 0 0 20rpx rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40rpx rgba(255, 215, 0, 0.8), 0 0 60rpx rgba(255, 152, 0, 0.4);
+  }
+}
+
+.harvest-badge {
+  animation: ready-glow 1.5s ease-in-out infinite;
+}
+
+/* 升级时的 3D 爆发动画 */
+@keyframes level-up {
+  0% {
+    transform: scale(1) rotateX(0deg);
+  }
+  25% {
+    transform: scale(1.3) rotateX(15deg);
+  }
+  50% {
+    transform: scale(0.9) rotateX(-15deg);
+  }
+  75% {
+    transform: scale(1.1) rotateX(10deg);
+  }
+  100% {
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+.level-section {
+  animation: level-up 0.8s ease-out;
+}

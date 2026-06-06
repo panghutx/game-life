@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "land": "/components/land/land"
+  },
+  "navigationBarTitleText": "我的农场"
+}

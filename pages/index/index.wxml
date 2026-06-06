@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 登录提示（未登录时显示） -->
+  <view wx:if="{{showLoginBtn}}" class="login-overlay">
+    <view class="login-card">
+      <text class="login-title">欢迎来到农场</text>
+      <text class="login-desc">点击下方按钮登录，开始你的养成之旅</text>
+      <button class="login-btn" bindtap="onLogin">微信登录</button>
+    </view>
+  </view>
+
+  <!-- 用户信息栏 + 经验进度条 -->
+  <view class="user-bar">
+    <view class="top-row">
+      <view class="avatar">
+        <view class="avatar-circle">
+          <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+          <text wx:else class="avatar-icon">👨‍🌾</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="title">{{userInfo.title}}</text>
+      </view>
+      <view class="user-stats">
+        <view class="stat help-icon" bindtap="onShowHelp">
+          <image class="help-img" src="/images/tips.png" mode="aspectFit"></image>
+          <view wx:if="{{showHelpBadge}}" class="help-badge"></view>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{userInfo.level}}</text>
+          <text class="stat-label">等级</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{userInfo.xp}}</text>
+          <text class="stat-label">经验</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{userInfo.gold}}</text>
+          <text class="stat-label">金币</text>
+        </view>
+      </view>
+    </view>
+    <view class="xp-section">
+      <view class="xp-text">Lv.{{userInfo.level}} → Lv.{{userInfo.level + 1}}</view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{xpProgress}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 农场区域 -->
+  <view class="farm-area">
+    <view class="farm-header">
+      <view class="farm-title-wrap">
+        <text class="farm-title">我的农场</text>
+        <view wx:if="{{readyCount > 0}}" class="harvest-badge">
+          <text>{{readyCount}}颗可收获</text>
+        </view>
+      </view>
+      <view class="visitors-btn" bindtap="goToVisitors">
+        <text>访客 ></text>
+      </view>
+    </view>
+    <view class="today-status">
+      <text class="status-item">今日已浇水 {{todayWaterCount}} 次</text>
+      <text class="status-divider">|</text>
+      <text class="status-item">待收获 {{pendingCount}} 颗</text>
+    </view>
+    <view wx:if="{{lands.length === 0 && isLoading}}" class="loading-lands">
+      <text>加载中...</text>
+    </view>
+    <view wx:else class="lands-grid">
+      <land
+        wx:for="{{lands}}"
+        wx:key="index"
+        land="{{item}}"
+        index="{{index}}"
+        bind:plant="onPlant"
+        bind:water="onWater"
+        bind:harvest="onHarvest"
+      />
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips">
+    <text>{{tip}}</text>
+  </view>
+
+  <!-- 今日贴士 -->
+  <view class="daily-tip">
+    <text class="tip-quote">{{dailyTip}}</text>
+  </view>
+
+  <!-- 帮助弹窗 -->
+  <view wx:if="{{showHelpModal}}" class="modal-mask" bindtap="onCloseHelp">
+    <view class="help-modal" catchtap="stopProp">
+      <view class="help-header">
+        <text class="help-title">📖 农场使用指南</text>
+        <text class="help-close" bindtap="onCloseHelp">✕</text>
+      </view>
+      <scroll-view class="help-content" scroll-y>
+        <view class="help-section">
+          <text class="help-section-title">🌱 关于农场</text>
+          <text class="help-text">这是一个帮助你养成好习惯的游戏化工具。通过播种、浇水、收获的循环，让你坚持完成目标。</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">🎯 任务类型</text>
+          <text class="help-text">• 习惯：需要每天坚持的任务（21天养成）\n• 目标：需要完成的目标任务（自定义天数）\n• 任务：需当天完成的任务</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">💧 浇水规则</text>
+          <text class="help-text">• 每天只能浇一次水\n• 作物需要连续浇水才能成熟\n• 忘记浇水会影响作物生长</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">🎁 收获奖励</text>
+          <text class="help-text">• 完成任务获得 XP 和金币\n• 金币可在商店购买道具\n• 升级解锁更多称号</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">🏆 称号系统</text>
+          <text class="help-text">• 等级达到要求自动解锁称号\n• 可以在个人中心更换称号\n• 称号展示你的农场成就</text>
+        </view>
+      </scroll-view>
+      <button class="help-btn" bindtap="onCloseHelp">我知道了</button>
+    </view>
+  </view>
+</view>

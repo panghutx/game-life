@@ -1,0 +1,564 @@
+/* 土地容器 */
+.land {
+  width: 220rpx;
+  height: 280rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+  background: #8D6E63;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 悬停倾斜效果 */
+.land:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.land:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 空地 */
+.empty-land {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #A1887F 0%, #8D6E63 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float-up 2s ease-in-out infinite;
+}
+
+@keyframes float-up {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8rpx);
+    opacity: 1;
+  }
+}
+
+.plus {
+  font-size: 72rpx;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 8rpx;
+}
+
+/* 农场地面 */
+.crop-land {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 60%, #C8E6C9 100%);
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, #8D6E63 0%, #6D4C41 100%);
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+/* 作物容器 */
+.plant-container {
+  position: absolute;
+  bottom: 100rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  transition: transform 0.5s ease;
+}
+
+/* 茎 */
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8rpx;
+  height: 60rpx;
+  background: linear-gradient(to top, #558B2F, #7CB342);
+  border-radius: 4rpx;
+  transform-origin: bottom center;
+  transition: height 0.5s ease;
+}
+
+/* 叶子 */
+.leaf {
+  position: absolute;
+  width: 40rpx;
+  height: 24rpx;
+  background: #7CB342;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transition: all 0.5s ease;
+}
+
+.leaf-left {
+  bottom: 40rpx;
+  left: 50%;
+  transform: translateX(-100%) rotate(-30deg);
+  opacity: 0;
+}
+
+.leaf-right {
+  bottom: 55rpx;
+  right: 50%;
+  transform: translateX(100%) rotate(30deg);
+  opacity: 0;
+}
+
+/* 花朵/果实 */
+.flower {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50rpx;
+  height: 50rpx;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+/* 种子 */
+.seed {
+  position: absolute;
+  bottom: 110rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.seed-body {
+  width: 24rpx;
+  height: 16rpx;
+  background: radial-gradient(ellipse at 30% 30%, #A1887F, #6D4C41);
+  border-radius: 50%;
+  box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+}
+
+/* 土地信息 */
+.land-info {
+  position: absolute;
+  bottom: 60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 4;
+}
+
+.crop-name {
+  display: block;
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crop-status {
+  display: block;
+  font-size: 18rpx;
+  color: rgba(255,255,255,0.8);
+  margin-top: 4rpx;
+}
+
+/* 进度条 */
+.progress-wrapper {
+  position: absolute;
+  bottom: 50rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160rpx;
+  z-index: 4;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background: rgba(0,0,0,0.3);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7CB342, #FFD54F);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+/* 操作按钮 */
+.action-btn {
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.action-btn.water {
+  background: transparent;
+  animation: pulse-btn 1.5s infinite;
+}
+
+.action-btn.harvest {
+  background: transparent;
+  animation: pulse-btn 1.5s infinite;
+}
+
+/* 图片图标 */
+.action-icon {
+  width: 50rpx;
+  height: 50rpx;
+  pointer-events: none;
+}
+
+.action-btn.water.active .action-icon {
+  animation: tilt-water 0.4s ease-out;
+}
+
+@keyframes tilt-water {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(45deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 水滴效果 */
+.water-drops {
+  position: absolute;
+  top: 20rpx;
+  left: 50%;
+  width: 100rpx;
+  height: 100rpx;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.water-drops.active {
+  opacity: 1;
+}
+
+.water-drops.active .drop {
+  animation: drop-fall 0.5s ease-in forwards;
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  width: 12rpx;
+  height: 18rpx;
+  background: linear-gradient(180deg, #81D4FA, #29B6F6);
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  opacity: 0;
+}
+
+.drop-1 { left: 15rpx; animation-delay: 0s; }
+.drop-2 { left: 40rpx; animation-delay: 0.05s; }
+.drop-3 { left: 65rpx; animation-delay: 0.1s; }
+.drop-4 { left: 25rpx; animation-delay: 0.08s; }
+.drop-5 { left: 50rpx; animation-delay: 0.03s; }
+
+@keyframes drop-fall {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100rpx) scale(0.5); opacity: 0; }
+}
+
+@keyframes pulse-btn {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.15); }
+}
+
+/* ========== 生长阶段样式 ========== */
+
+/* Stage: seed (种子) */
+.stage-seed .stem {
+  height: 20rpx;
+}
+
+/* Stage: sprout (发芽) */
+.stage-sprout .stem {
+  height: 40rpx;
+}
+
+.stage-sprout .leaf-left {
+  opacity: 1;
+}
+
+.stage-sprout .leaf-right {
+  opacity: 1;
+}
+
+/* Stage: seedling (幼苗) */
+.stage-seedling .stem {
+  height: 70rpx;
+}
+
+.stage-seedling .leaf-left {
+  opacity: 1;
+  height: 30rpx;
+  width: 50rpx;
+  bottom: 50rpx;
+}
+
+.stage-seedling .leaf-right {
+  opacity: 1;
+  height: 30rpx;
+  width: 50rpx;
+  bottom: 65rpx;
+}
+
+/* Stage: flower (开花) */
+.stage-flower .stem {
+  height: 90rpx;
+}
+
+.stage-flower .leaf-left {
+  opacity: 1;
+  height: 35rpx;
+  width: 55rpx;
+  bottom: 65rpx;
+}
+
+.stage-flower .leaf-right {
+  opacity: 1;
+  height: 35rpx;
+  width: 55rpx;
+  bottom: 80rpx;
+}
+
+.stage-flower .flower {
+  opacity: 1;
+  top: -10rpx;
+  background: radial-gradient(circle, #FFD54F 30%, #FF8A65 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 20rpx rgba(255, 213, 79, 0.5);
+  animation: sway 2s ease-in-out infinite;
+}
+
+/* Stage: ready (成熟) */
+.stage-ready .stem {
+  height: 100rpx;
+}
+
+.stage-ready .leaf-left {
+  opacity: 1;
+  height: 40rpx;
+  width: 60rpx;
+  bottom: 75rpx;
+  background: #558B2F;
+}
+
+.stage-ready .leaf-right {
+  opacity: 1;
+  height: 40rpx;
+  width: 60rpx;
+  bottom: 90rpx;
+  background: #558B2F;
+}
+
+.stage-ready .flower {
+  opacity: 1;
+  top: -20rpx;
+  width: 70rpx;
+  height: 70rpx;
+  background: radial-gradient(circle, #FFEB3B 20%, #FF8A65 50%, #EF5350 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 30rpx rgba(255, 183, 77, 0.6);
+  animation: bounce-flower 1s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50% { transform: translateX(-50%) rotate(3deg); }
+}
+
+@keyframes bounce-flower {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.1); }
+}
+
+/* ========== 3D 动画效果 ========== */
+
+/* 作物生长动画 - 带 3D 缩放和弹跳 */
+.grow-animation {
+  animation: grow-3d 0.8s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* 作物摇晃动画 - 3D 摆动 */
+@keyframes grow-3d {
+  0% {
+    transform: translateX(-50%) scale(0) rotateY(90deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.2) rotateY(0deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scale(0.9) rotateY(0deg);
+  }
+  100% {
+    transform: translateX(-50%) scale(1) rotateY(0deg);
+  }
+}
+
+/* 作物摇晃动画 - 3D 摆动 */
+@keyframes sway-3d {
+  0%, 100% {
+    transform: translateX(-50%) rotateZ(-5deg) rotateX(10deg);
+  }
+  25% {
+    transform: translateX(-50%) rotateZ(3deg) rotateX(5deg);
+  }
+  50% {
+    transform: translateX(-50%) rotateZ(-3deg) rotateX(10deg);
+  }
+  75% {
+    transform: translateX(-50%) rotateZ(5deg) rotateX(5deg);
+  }
+}
+
+/* 收获弹跳动画 - 3D 弹跳 */
+@keyframes harvest-bounce {
+  0% {
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+  30% {
+    transform: translateX(-50%) scale(1.3) translateY(-30rpx);
+  }
+  50% {
+    transform: translateX(-50%) scale(0.8) translateY(0);
+  }
+  70% {
+    transform: translateX(-50%) scale(1.1) translateY(-15rpx);
+  }
+  100% {
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+}
+
+/* 土地点击涟漪 */
+@keyframes ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 179, 66, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 20rpx rgba(124, 179, 66, 0);
+  }
+}
+
+.land {
+  animation: ripple 2s infinite;
+}
+
+.land:active {
+  animation: ripple 0.5s;
+}
+
+/* 成熟作物持续摇晃 */
+.stage-ready .plant-container {
+  animation: sway-3d 2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* 浇水动画 */
+@keyframes water-drop-3d {
+  0% {
+    transform: translateX(-50%) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1) translateY(20rpx);
+    opacity: 0.5;
+  }
+}
+
+/* 收获按钮弹跳动画 */
+.harvest-bounce {
+  animation: harvest-bounce 1.5s ease-in-out infinite;
+}
+
+/* 干旱状态样式 */
+.dry-land {
+  filter: sepia(30%);
+}
+
+.ground-dry {
+  background: linear-gradient(180deg, #A1887F 0%, #795548 100%) !important;
+}
+
+.dry-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(139, 69, 19, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.dry-text {
+  font-size: 28rpx;
+  color: #fff;
+  background: rgba(139, 69, 19, 0.8);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  animation: dry-pulse 2s infinite;
+}
+
+@keyframes dry-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}

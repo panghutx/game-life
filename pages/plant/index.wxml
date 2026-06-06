@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="title">选择种子类型</view>
+
+  <!-- 种子类型选择 -->
+  <view class="seed-types">
+    <view
+      class="seed-card {{selectedType === 'habit' ? 'active' : ''}}"
+      bindtap="selectType"
+      data-type="habit"
+    >
+      <text class="seed-icon">🌿</text>
+      <text class="seed-name">习惯种子</text>
+      <text class="seed-desc">每日重复，永不过期</text>
+      <text class="seed-days">21天成熟</text>
+    </view>
+
+    <view
+      class="seed-card {{selectedType === 'goal' ? 'active' : ''}}"
+      bindtap="selectType"
+      data-type="goal"
+    >
+      <text class="seed-icon">🌱</text>
+      <text class="seed-name">目标种子</text>
+      <text class="seed-desc">有截止日期，一次性</text>
+      <text class="seed-days">自定义天数</text>
+    </view>
+
+    <view
+      class="seed-card {{selectedType === 'task' ? 'active' : ''}}"
+      bindtap="selectType"
+      data-type="task"
+    >
+      <text class="seed-icon">🍃</text>
+      <text class="seed-name">任务种子</text>
+      <text class="seed-desc">当天完成，一次性</text>
+      <text class="seed-days">1天成熟</text>
+    </view>
+  </view>
+
+  <!-- 名称输入 -->
+  <view class="input-section">
+    <text class="input-label">给种子起个名字</text>
+    <input
+      class="name-input"
+      placeholder="例如：每天早起、学会编程..."
+      value="{{cropName}}"
+      bindinput="onNameInput"
+      maxlength="20"
+    />
+  </view>
+
+  <!-- 目标天数输入（仅目标种子显示） -->
+  <view wx:if="{{selectedType === 'goal'}}" class="input-section">
+    <text class="input-label">设定目标天数</text>
+    <input
+      class="name-input"
+      type="number"
+      placeholder="输入天数，比如7天"
+      value="{{goalDays}}"
+      bindinput="onGoalDaysInput"
+    />
+  </view>
+
+  <!-- 确认按钮 -->
+  <button class="btn-primary" bindtap="doPlant" disabled="{{!selectedType || !cropName || (selectedType === 'goal' && !goalDays)}}">
+    播种
+  </button>
+</view>

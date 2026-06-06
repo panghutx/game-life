@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/plant/index",
+    "pages/store/index",
+    "pages/friend/index",
+    "pages/friendfarm/index",
+    "pages/visitors/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#7CB342",
+    "navigationBarTitleText": "游戏人生",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#5D4037",
+    "selectedColor": "#7CB342",
+    "backgroundColor": "#FAFAFA",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "农场",
+        "iconPath": "images/tab-farm.png",
+        "selectedIconPath": "images/tab-farm-active.png"
+      },
+      {
+        "pagePath": "pages/store/index",
+        "text": "商店",
+        "iconPath": "images/store.png",
+        "selectedIconPath": "images/store.png"
+      },
+      {
+        "pagePath": "pages/friend/index",
+        "text": "好友",
+        "iconPath": "images/friend.png",
+        "selectedIconPath": "images/friend.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

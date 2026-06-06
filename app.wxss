@@ -1,0 +1,65 @@
+/** app.wxss **/
+
+/* 治愈风色彩变量 */
+page {
+  --color-primary: #7CB342;    /* 草地绿 */
+  --color-secondary: #FFD54F;  /* 暖黄 */
+  --color-accent: #F48FB1;     /* 花瓣粉 */
+  --color-bg: #FAFAFA;         /* 云白 */
+  --color-text: #5D4037;       /* 深棕 */
+  --color-land: #8D6E63;       /* 土地色 */
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 通用卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(93, 64, 55, 0.08);
+  padding: 24rpx;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 16rpx;
+  background: rgba(124, 179, 66, 0.2);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
+}

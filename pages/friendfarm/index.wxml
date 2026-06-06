@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- 好友信息 -->
+  <view class="friend-bar">
+    <view class="avatar-wrap">
+      <image wx:if="{{friendInfo.avatar}}" class="friend-avatar" src="{{friendInfo.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="friend-avatar-icon">👨‍🌾</text>
+    </view>
+    <view class="friend-info">
+      <text class="friend-name">{{friendInfo.nickname}}</text>
+      <view class="friend-level-row">
+        <text class="friend-level">Lv.{{friendInfo.level}}</text>
+        <text class="friend-title-badge">{{friendInfo.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 好友农场 -->
+  <view class="farm-area">
+    <view class="farm-header">
+      <text class="farm-title">{{friendInfo.nickname}}的农场</text>
+    </view>
+    <view class="lands-grid">
+      <view wx:for="{{lands}}" wx:key="index" class="land-slot">
+        <!-- 空地 -->
+        <view wx:if="{{!item}}" class="land-empty">
+          <view class="empty-hint">
+            <text class="empty-plus">+</text>
+          </view>
+        </view>
+        <!-- 有作物 -->
+        <view wx:else class="land-crop {{item.status === 'dry' ? 'dry-land' : ''}}">
+          <view class="crop-sky"></view>
+          <view wx:if="{{item.status === 'dry'}}" class="dry-overlay">
+            <text class="dry-text">💨 干旱</text>
+          </view>
+          <view class="crop-plant stage-{{item.status}}">
+            <view class="crop-stem"></view>
+            <view class="crop-leaf leaf-left"></view>
+            <view class="crop-leaf leaf-right"></view>
+            <view class="crop-flower"></view>
+          </view>
+          <view class="crop-ground"></view>
+          <view wx:if="{{item.status === 'seed'}}" class="crop-seed">
+            <view class="seed-body"></view>
+          </view>
+          <view class="crop-info">
+            <text class="crop-name">{{item.name}}</text>
+            <text class="crop-status">{{statusMap[item.status] || item.status}}</text>
+          </view>
+          <view class="crop-progress">
+            <view class="progress-fill" style="width: {{Math.min(100, (item.water_count / item.mature_days) * 100)}}%"></view>
+          </view>
+          <view wx:if="{{canHelpWater && item.status !== 'ready'}}" class="water-btn" catchtap="onHelpWaterSingle" data-cropid="{{item._id}}">
+            <image class="water-icon" src="/images/watering-can.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帮助状态 -->
+  <view class="help-section">
+    <text wx:if="{{canHelpWater}}" class="help-text">今天还可以帮好友浇水</text>
+    <text wx:else class="help-text used">今天已经帮好友浇过水了~</text>
+  </view>
+</view>
